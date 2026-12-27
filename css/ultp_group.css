@@ -1,0 +1,354 @@
+/* ============================================================
+   Дополнительные стили для ветки группы ULTP и «Вселенной 3He»
+   Подключается поверх основного style_inst.css
+   ============================================================ */
+
+/* Типографика: выравнивание по ширине с переносами на десктопе */
+.ultp-branch p,
+.ultp-branch li,
+.ultp-branch blockquote,
+.ultp-branch .news-card .record-summary {
+  max-width: none;
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+/* Возвращаем левое выравнивание в узких карточках и метаданных */
+.ultp-branch .team-card p,
+.ultp-branch .card .lbl,
+.ultp-branch .leader-card p,
+.ultp-branch .journals .desc,
+.ultp-branch .note {
+  text-align: left;
+  hyphens: none;
+}
+
+@media (max-width: 600px) {
+  .ultp-branch p,
+  .ultp-branch li,
+  .ultp-branch blockquote,
+  .ultp-branch .news-card .record-summary {
+    text-align: left;
+    hyphens: none;
+  }
+}
+
+/* Исправление переноса длинных пунктов (Диссертационный совет и др.) в мобильном меню */
+@media (max-width: 600px) {
+  .mobile-sidebar nav {
+    grid-template-columns: 1fr;
+  }
+  .mobile-sidebar nav a {
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+}
+
+
+/* Разделители разделов на главной странице группы */
+.ultp-branch h2 {
+  margin-top: 36px;
+  padding-top: 26px;
+  border-top: 1px solid var(--rule);
+}
+.ultp-branch section:first-of-type > h2 {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+/* Первый экран группы и карточка научного руководителя */
+.ultp-branch .hero {
+  grid-template-columns: 1fr 280px;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+@media (max-width: 720px) {
+  .ultp-branch .hero { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .content.ultp-branch .hero .figure {
+    max-width: none;
+  }
+}
+
+
+.leader-card {
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--gold);
+  background: var(--blue-light);
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  font-family: var(--font-sans);
+}
+.leader-card .role {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+.leader-card .name {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+.leader-card .degree {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+/* ============================================================
+   Двухколоночная фотогалерея (рамка под размер каждого фото)
+   ============================================================ */
+.ultp-gallery {
+  columns: 2 260px;
+  column-gap: 22px;
+  margin-top: 22px;
+}
+
+.ultp-gallery figure {
+  break-inside: avoid;
+  margin: 0 0 22px;
+  border: 1px solid var(--rule);
+  padding: 6px;
+  background: #fff;
+}
+
+.ultp-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ultp-gallery figcaption {
+  margin-top: 8px;
+  font: 12px/1.4 var(--font-sans);
+  color: var(--ink-soft);
+  text-align: center !important;
+  hyphens: none !important;
+}
+
+
+/* Сетка карточек научного коллектива */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin: 14px 0 22px;
+}
+.team-card {
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--blue);
+  padding: 14px 16px;
+  background: #fbfcfd;
+}
+.team-card h4 { margin: 0 0 4px; font-size: 16px; color: var(--navy); }
+.team-card p { margin: 0 0 8px; font-size: 13.5px; color: var(--ink-soft); }
+.team-links { font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+
+/* Список публикаций и галерея */
+.pub-list { padding-left: 20px; }
+.pub-list li { margin-bottom: 10px; line-height: 1.55; }
+.ultp-branch .museum-gallery img { height: auto; }
+
+/* Аккуратный список участников группы с бейджами справа (и переносом на мобильных) */
+.group-roster {
+  list-style: none;
+  padding-left: 0;
+  margin: 14px 0 22px;
+}
+
+.group-roster li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+  margin: 0;
+}
+
+.group-roster li:last-child {
+  border-bottom: none;
+}
+
+.group-roster a {
+  font-weight: 500;
+}
+
+
+/* Лента «Новости 3He» и раскрывающиеся разборы */
+.publication-card + .publication-card {
+  border-top: 1px solid var(--rule);
+}
+.news-details { margin-top: 10px; }
+.news-details summary {
+  cursor: pointer;
+  color: var(--link);
+  font: 600 13px/1.5 var(--font-sans);
+}
+.news-details summary:hover { color: var(--link-hover); }
+.news-details-body {
+  margin-top: 10px;
+  padding: 12px 16px;
+  background: var(--blue-light);
+  border-left: 3px solid var(--blue);
+  font-size: 14.5px;
+}
+
+/* Блок научного комментария */
+.news-comment {
+  margin-top: 14px;
+  padding: 12px 16px;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--gold);
+}
+.news-comment-title {
+  font: 600 11px/1.4 var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  color: var(--ink-soft);
+  margin-bottom: 4px;
+}
+.news-comment p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* ============================================================
+   Интерактивная фотография с точками-метками (Hotspots)
+   ============================================================ */
+.interactive-photo-box {
+  margin: 22px 0 28px;
+  border: 1px solid var(--rule);
+  background: #fbfcfd;
+  padding: 14px;
+}
+
+.interactive-stage {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  background: #102235;
+}
+
+.interactive-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Кнопка-метка на фотографии */
+.hotspot-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: var(--blue);
+  color: #fff;
+  font: 600 13px/1 var(--font-sans);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+  z-index: 2;
+}
+
+.hotspot-pin:hover,
+.hotspot-pin.active {
+  background: var(--gold);
+  color: var(--navy-dark);
+  transform: translate(-50%, -50%) scale(1.18);
+  z-index: 3;
+}
+
+/* Панель с описанием выбранного узла под фото */
+.hotspot-info {
+  margin-top: 14px;
+  padding: 14px 18px;
+  background: var(--blue-light);
+  border-left: 3px solid var(--blue);
+}
+
+.hotspot-info-header {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.hotspot-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  background: var(--navy);
+  color: #fff;
+  font: 600 11px/1.4 var(--font-sans);
+  border-radius: 2px;
+}
+
+.hotspot-info h4 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--navy);
+}
+
+.hotspot-info p {
+  margin: 0 !important;
+  font-size: 14.5px;
+  text-align: left !important;
+  hyphens: none !important;
+}
+
+@media (max-width: 600px) {
+  .hotspot-pin {
+    width: 26px;
+    height: 26px;
+    font-size: 12px;
+  }
+/* Блок диссертаций*/
+}
+#dissertations {
+  margin-top: 24px;
+  border-top: 2px solid var(--gold);
+}
+/* Запрещаем разрыв слов по буквам в заголовках гармошки */
+.ultp-branch .official-group summary {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+
+/* Адаптация заголовков гармошки для узких экранов */
+@media (max-width: 600px) {
+  .ultp-branch .official-group summary {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 12px;
+  }
+
+  .ultp-branch .official-group summary::after {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    justify-self: end;
+  }
+
+  .ultp-branch .official-count {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: 13px;
+  }
+}
